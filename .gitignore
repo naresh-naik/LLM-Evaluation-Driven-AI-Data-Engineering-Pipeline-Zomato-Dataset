@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+!example.env
+!*/example.env
+
+# macOS
+.DS_Store
+._*
+
+# Raw project data (see data/README.md — not committed, ~2.3 GB)
+zomato dataset/
+data/raw/
+*.csv
+
+# Generated artifacts
+*.parquet
+*.log
+
+# dbt
+zomato/target/
+zomato/dbt_packages/
+zomato/logs/
+
+# IDE
+.vscode/
+.idea/

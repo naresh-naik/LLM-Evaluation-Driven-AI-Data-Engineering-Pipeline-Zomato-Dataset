@@ -1,0 +1,16 @@
+# Dependencies for the local Python AI/Streamlit applications in ai/
+# (ai_quality_dashboard.py, enrich_reviews.py, rag_chat.py, text_to_sql.py,
+# eval_ai_quality.py, ai/common/, ai/eval/).
+#
+# This file does NOT install Airflow or dbt — those are handled separately
+# by airflow/Dockerfile (Airflow + apache-airflow-providers-snowflake/fab)
+# and the dbt venv built inside that same image (dbt-snowflake). See
+# README.md "How to run" for details.
+
+streamlit>=1.32
+snowflake-connector-python[pandas]>=3.7
+openai>=1.30
+python-dotenv>=1.0
+pandas>=2.1
+numpy>=1.26
+pyarrow>=14.0

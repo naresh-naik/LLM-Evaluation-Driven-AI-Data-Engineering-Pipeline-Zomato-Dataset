@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: ai
+    database: ZOMATO
+    schema: AI
+    description: "LLM-enriched tables produced by ai/enrich_reviews.py (OpenAI)."
+    tables:
+      - name: review_enriched
+        description: "Per-review sentiment + topic + key issue from the LLM."
+      - name: llm_events
+        description: "One row per text_to_sql / rag_chat call (app + eval), written by ai/common/llm_logging.py."

@@ -1,0 +1,29 @@
+# Example dbt profile for this project's "zomato" profile (see dbt_project.yml: profile: 'zomato').
+#
+# dbt looks for a real profiles.yml OUTSIDE this repo by default (usually
+# ~/.dbt/profiles.yml), or you can point to one explicitly with --profiles-dir.
+# Copy this file to that location (or pass --profiles-dir zomato/ after
+# renaming your copy to profiles.yml — do not commit a real profiles.yml).
+#
+# Field values below come directly from this project's existing setup:
+#   - database/warehouse/role names: snowflake/01_setup.sql
+#   - schema names (RAW/STAGING/MARTS/SNAPSHOTS/AI): snowflake/01_setup.sql
+#     and zomato/dbt_project.yml (+schema overrides per model folder)
+#   - credential env var names: ai/example.env, airflow/example.env
+#
+# No real credentials are stored here — only placeholders and env_var() refs.
+
+zomato:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: DBT_ROLE
+      database: ZOMATO
+      warehouse: ZOMATO_WH
+      schema: RAW
+      threads: 4
+      client_session_keep_alive: false
