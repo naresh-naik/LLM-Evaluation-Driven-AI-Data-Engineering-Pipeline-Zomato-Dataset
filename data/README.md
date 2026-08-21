@@ -32,6 +32,16 @@ This project does not bundle a data source or download link. To run the pipeline
 
 If you already have a compatible restaurant/order/review dataset, you can adapt the column mapping in `snowflake/04_raw_tables.sql` and the dbt staging models under `zomato/models/staging/` to match it.
 
+## Dataset Access
+
+The raw dataset used in this project is approximately 2.3 GB and is intentionally excluded from this repository because of its size (see **Why this data is not committed to GitHub** above).
+
+**Dataset Download:** [Google Drive — Zomato Dataset](https://drive.google.com/drive/folders/1o-EDsZT6wJmxQMJhB5vhmzo4HuaORwu0?usp=drive_link)
+
+This Google Drive folder is provided purely as a convenient copy of the dataset for running this project — it is not being claimed as the original source of the data (see **Data provenance note** below).
+
+After downloading, place the CSV files inside the local `zomato dataset/` directory at the project root.
+
 ## Data provenance note
 
 The project's tables, dashboards, and DAG are consistently named "Zomato." However, the restaurant records in `restaurant.csv` contain `link` values pointing to `swiggy.com` (a different food-delivery platform), not `zomato.com`. This project does not make a claim about the original source of the data beyond what is observable in the files themselves — the "Zomato" naming reflects the project's framing, not a verified data source. See the **Data provenance clarification** section of the root [README.md](../README.md) for the same note.

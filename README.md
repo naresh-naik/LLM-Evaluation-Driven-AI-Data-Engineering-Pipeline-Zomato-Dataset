@@ -90,6 +90,14 @@ reload_raw → dbt_build_core → enrich_reviews → eval_ai_quality → dbt_bui
 
 See [`data/README.md`](data/README.md) for full details. In short: 7 CSV files (~2.3 GB total — restaurants, users, food, menu, orders, order_items, reviews), **not committed to this repository** (two of the files individually exceed GitHub's 100 MB file-size limit, and the total size is unsuitable for a git repo regardless). You must supply your own copy of matching CSVs to run the pipeline end-to-end.
 
+### Dataset Access
+
+The raw dataset used in this project is approximately 2.3 GB and is intentionally excluded from GitHub. The dataset can be obtained from the following Google Drive folder:
+
+**[Download Dataset — Google Drive](https://drive.google.com/drive/folders/1o-EDsZT6wJmxQMJhB5vhmzo4HuaORwu0?usp=drive_link)**
+
+After downloading, place the CSV files in the local `zomato dataset/` directory as described in `data/README.md`.
+
 ## Data provenance clarification
 
 This project consistently uses "Zomato" naming across its tables, dashboards, and DAG. However, the `link` field in the restaurant data points to `swiggy.com` URLs, not `zomato.com`. This project does not claim a verified original source for the dataset beyond what is observable in the files — the "Zomato" naming reflects the project's framing and is retained as-is rather than silently corrected, in the interest of provenance transparency. See `data/README.md` for the same note.
